@@ -33,6 +33,11 @@ All commands are run from this directory:
 | `bun run build`   | Builds the production site to `dist/client` |
 | `bun run preview` | Previews the production build        |
 
-The app runs in React Router SPA mode (`ssr: false`) and handles `/` and
-`/:agent` paths client-side. Production hosts should serve `index.html` from
-`dist/client` as the fallback for agent detail URLs.
+The build prerenders `/`, `/404`, and each published agent's detail page. Do
+not use an SPA fallback: missing agents should return HTTP 404 with `404.html`.
+
+For Railway Websites, use `/web` as the service root and select **Static site**.
+Select `dist/client` as the Website output and leave the fallback file unset.
+The Website serves those files without running nginx. Check the
+home page, a known agent URL without a trailing slash, and a missing URL on
+the Website domain before moving `areweacpyet.com`.

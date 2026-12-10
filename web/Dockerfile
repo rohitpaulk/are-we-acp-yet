@@ -16,10 +16,11 @@ RUN bun run build
 # The site is fully prerendered, so production only serves static files.
 FROM nginx:alpine-slim AS runner
 
+WORKDIR /app
 ENV PORT=8080
 # One worker is plenty here; "auto" starts one per host CPU.
 RUN sed -i 's/^worker_processes.*/worker_processes 1;/' /etc/nginx/nginx.conf
 COPY nginx.conf.template /etc/nginx/templates/default.conf.template
-COPY --from=build /app/dist/client /usr/share/nginx/html
+COPY --from=build /app/dist/client ./dist/client
 
 EXPOSE 8080
