@@ -1,6 +1,6 @@
 server {
   listen ${PORT};
-  root /usr/share/nginx/html;
+  root /app/dist/client;
 
   gzip on;
   gzip_types text/css application/javascript image/svg+xml;
